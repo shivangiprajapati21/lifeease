@@ -1,1 +1,594 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8d75c7">
+<title>LifeEase — Everyday made easier</title>
+
+<style>
+:root{
+--bg:#f8f5ff;--card:#fff;--ink:#302944;--muted:#81788f;
+--purple:#8d75c7;--pink:#edb7d2;--line:#eee7f7;
+--soft:#f0eafd;--danger:#d85d7a;
+--shadow:0 10px 30px #6b55951a;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:linear-gradient(135deg,#fbf8ff,#fff5fa);
+font-family:Arial,system-ui,sans-serif;color:var(--ink)
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+.app{max-width:1180px;margin:auto;padding:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+width:45px;height:45px;border-radius:15px;
+background:linear-gradient(135deg,#a48ddd,#f0b9d5);
+display:grid;place-items:center;color:white;font-size:24px
+}
+h1{font-size:21px;margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:3px}
+.top-actions{display:flex;gap:8px;align-items:center}
+.pill,.btn{padding:10px 14px;border-radius:12px;background:var(--soft);color:var(--purple);font-weight:650}
+.btn.primary{background:var(--purple);color:white}
+.btn.danger{background:#fff0f3;color:var(--danger)}
+.btn.small{padding:7px 10px;font-size:12px}
+.profile-chip{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--line);border-radius:30px;background:#fff}
+.avatar{width:30px;height:30px;border-radius:50%;background:#eadffc;display:grid;place-items:center;color:#7058a8;font-weight:800;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:18px}
+.sidebar,.panel,.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
+.sidebar{padding:14px;height:max-content;position:sticky;top:12px}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav button{text-align:left;background:transparent;padding:12px;border-radius:12px;color:#716780;font-weight:650}
+.nav button.active,.nav button:hover{background:var(--soft);color:var(--purple)}
+.side-note{margin-top:20px;padding:13px;border-radius:15px;background:linear-gradient(135deg,#f3edff,#fff0f7);font-size:12px;color:#776b8d;line-height:1.6}
+main{min-width:0}
+.welcome{margin:3px 0 16px}
+.welcome h2{font-size:24px;margin:0 0 5px}
+.welcome p{margin:0;color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{padding:16px}
+.stat .k{font-size:12px;color:var(--muted)}
+.stat .v{font-size:24px;font-weight:800;margin-top:5px}
+.panel{padding:18px;margin-bottom:15px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.panel h3{margin:0;font-size:17px}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;gap:8px;align-items:center}
+.field{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);outline:none}
+.field:focus{border-color:#b9a5e7;box-shadow:0 0 0 3px #eee7fb}
+.formrow{display:flex;gap:8px;margin-bottom:10px}
+.formrow>*{min-width:0}
+.item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f2edf7}
+.item:last-child{border:0}
+.item-main{flex:1;min-width:0}
+.item-title{font-weight:650;font-size:14px;overflow-wrap:anywhere}
+.item.done .item-title{text-decoration:line-through;color:#aaa}
+.item-meta{font-size:11px;color:var(--muted);margin-top:3px}
+.empty{padding:22px;text-align:center;color:#9a91a8;font-size:13px}
+.tag{font-size:10px;padding:4px 8px;border-radius:20px;background:#f3effa;color:#806bb1}
+.tag.high{background:#fff0f2;color:#ca6480}
+.tag.medium{background:#fff6e8;color:#b78b42}
+.iconbtn{background:transparent;color:#a49aac;padding:6px;font-size:16px}
+.iconbtn:hover{color:var(--danger)}
+.timer{text-align:center;padding:15px}
+.time{font-size:52px;font-weight:800;letter-spacing:2px;color:#8068bb;margin:14px}
+.timer-controls{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.hidden{display:none!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.profile-grid{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:start}
+.big-avatar{width:110px;height:110px;border-radius:32px;background:linear-gradient(135deg,#e9defb,#ffe4f0);display:grid;place-items:center;font-size:42px;color:#8b72c1;overflow:hidden;margin-bottom:10px}
+.big-avatar img{width:100%;height:100%;object-fit:cover}
+.notice{background:#fff8e9;color:#8b713d;border:1px solid #f6e9c7;border-radius:13px;padding:12px;font-size:12px;line-height:1.6;margin-top:12px}
+footer{text-align:center;color:#a39aaa;font-size:11px;padding:18px}
+@media(max-width:760px){
+.app{padding:12px}
+.layout{grid-template-columns:1fr}
+.sidebar{position:static;padding:8px;overflow:auto}
+.nav{flex-direction:row;min-width:max-content}
+.nav button{padding:10px}
+.side-note{display:none}
+.stats{gap:8px}
+.stat{padding:12px}
+.stat .v{font-size:20px}
+.grid2{grid-template-columns:1fr}
+.profile-grid{grid-template-columns:1fr}
+.top{align-items:flex-start}
+.profile-chip .pname{display:none}
+}
+@media(max-width:420px){
+.stats{grid-template-columns:1fr 1fr}
+.stats .stat:last-child{grid-column:span 2}
+.formrow{flex-wrap:wrap}
+.formrow>*{flex:1 1 100%}
+.welcome h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<header class="top">
+<div class="brand">
+<div class="logo">✿</div>
+<div>
+<h1>LifeEase</h1>
+<div class="sub">Make everyday a little easier</div>
+</div>
+</div>
+<div class="top-actions">
+<button class="pill" onclick="showPage('settings')">⚙ Settings</button>
+<div class="profile-chip">
+<div class="avatar" id="miniAvatar">L</div>
+<span class="pname" id="miniName">My Space</span>
+</div>
+</div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<nav class="nav">
+<button class="active" data-page="home" onclick="showPage('home')">⌂ &nbsp; Dashboard</button>
+<button data-page="tasks" onclick="showPage('tasks')">☑ &nbsp; Task Planner</button>
+<button data-page="notes" onclick="showPage('notes')">▤ &nbsp; Smart Notes</button>
+<button data-page="expenses" onclick="showPage('expenses')">₹ &nbsp; Expenses</button>
+<button data-page="focus" onclick="showPage('focus')">◷ &nbsp; Focus Timer</button>
+<button data-page="profile" onclick="showPage('profile')">♡ &nbsp; My Profile</button>
+<button data-page="settings" onclick="showPage('settings')">⚙ &nbsp; Settings</button>
+</nav>
+<div class="side-note">
+🌷 Small steps make big changes.<br>
+Plan gently, focus calmly, and celebrate progress.
+</div>
+</aside>
+
+<main>
+
+<section id="page-home">
+<div class="welcome">
+<h2 id="hello">Hello, welcome back! ✨</h2>
+<p>Here is your little space to organize everyday life.</p>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="k">Tasks completed</div><div class="v" id="doneCount">0</div></div>
+<div class="stat"><div class="k">Active tasks</div><div class="v" id="activeCount">0</div></div>
+<div class="stat"><div class="k">Expenses recorded</div><div class="v" id="expenseTotal">₹0</div></div>
+</div>
+
+<div class="grid2">
+<div class="panel">
+<div class="panel-head">
+<h3>Today's tasks</h3>
+<button class="btn small" onclick="showPage('tasks')">View all</button>
+</div>
+<div id="homeTasks"></div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>Quick note</h3>
+<button class="btn small" onclick="showPage('notes')">Open notes</button>
+</div>
+<textarea id="quickNote" class="field" rows="4" placeholder="Write a quick thought..."></textarea>
+<button class="btn primary" style="margin-top:8px" onclick="saveQuickNote()">Save note</button>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-head">
+<h3>Focus moment</h3>
+<span class="muted">A little progress is still progress.</span>
+</div>
+<div class="row">
+<span>Ready for a focus session?</span>
+<button class="btn primary" onclick="showPage('focus')">Start focus timer</button>
+</div>
+</div>
+</section>
+
+<section id="page-tasks" class="hidden">
+<div class="panel">
+<div class="panel-head">
+<h3>☑ Task Planner</h3>
+<span class="muted">Keep your day organized</span>
+</div>
+<div class="formrow">
+<input id="taskInput" class="field" placeholder="What do you need to do?">
+<select id="taskPriority" class="field" style="max-width:130px">
+<option value="normal">Normal</option>
+<option value="medium">Medium</option>
+<option value="high">High</option>
+</select>
+<button class="btn primary" onclick="addTask()">Add</button>
+</div>
+<div id="taskList"></div>
+</div>
+</section>
+
+<section id="page-notes" class="hidden">
+<div class="panel">
+<div class="panel-head">
+<h3>▤ Smart Notes</h3>
+<span class="muted">Save your ideas</span>
+</div>
+<input id="noteTitle" class="field" placeholder="Note title" style="margin-bottom:8px">
+<textarea id="noteBody" class="field" rows="4" placeholder="Write your note here..."></textarea>
+<button class="btn primary" style="margin-top:8px" onclick="addNote()">Save note</button>
+<div id="noteList" style="margin-top:12px"></div>
+</div>
+</section>
+
+<section id="page-expenses" class="hidden">
+<div class="panel">
+<div class="panel-head">
+<h3>₹ Expense Tracker</h3>
+<strong id="expenseSum">₹0</strong>
+</div>
+<div class="formrow">
+<input id="expenseName" class="field" placeholder="Expense name">
+<input id="expenseAmount" class="field" type="number" min="0" step="0.01" placeholder="Amount ₹">
+<button class="btn primary" onclick="addExpense()">Add</button>
+</div>
+<div id="expenseList"></div>
+</div>
+</section>
+
+<section id="page-focus" class="hidden">
+<div class="panel timer">
+<h3>◷ Focus Timer</h3>
+<div class="muted">Choose a session and give one task your attention.</div>
+<div class="time" id="clock">25:00</div>
+<div class="timer-controls">
+<button class="btn" onclick="setTimer(15)">15 min</button>
+<button class="btn" onclick="setTimer(25)">25 min</button>
+<button class="btn" onclick="setTimer(45)">45 min</button>
+</div>
+<div class="timer-controls" style="margin-top:14px">
+<button class="btn primary" id="timerToggle" onclick="toggleTimer()">Start</button>
+<button class="btn" onclick="resetTimer()">Reset</button>
+</div>
+</div>
+</section>
+
+<section id="page-profile" class="hidden">
+<div class="panel">
+<div class="panel-head">
+<h3>♡ My Profile</h3>
+<span class="muted">Your personal space</span>
+</div>
+<div class="profile-grid">
+<div>
+<div class="big-avatar" id="bigAvatar">L</div>
+<label class="btn small" for="avatarFile">Change photo</label>
+<input id="avatarFile" type="file" accept="image/*" class="hidden" onchange="changeAvatar(event)">
+</div>
+<div>
+<label class="muted">Your name</label>
+<input id="profileName" class="field" placeholder="Enter your name" style="margin:6px 0 12px">
+<label class="muted">Short bio</label>
+<textarea id="profileBio" class="field" rows="3" placeholder="A little about you..." style="margin:6px 0 12px"></textarea>
+<button class="btn primary" onclick="saveProfile()">Save profile</button>
+</div>
+</div>
+<div class="notice">
+Your profile and data are currently saved only in this browser on this device. This version does not create an online account.
+</div>
+</div>
+</section>
+
+<section id="page-settings" class="hidden">
+<div class="panel">
+<div class="panel-head"><h3>⚙ Settings & Backup</h3></div>
+<p class="muted">Keep a copy of your LifeEase data or restore it later.</p>
+<div class="row" style="flex-wrap:wrap;margin:14px 0">
+<button class="btn primary" onclick="exportData()">⬇ Download backup</button>
+<label class="btn" for="restoreFile">⬆ Restore backup</label>
+<input id="restoreFile" class="hidden" type="file" accept="application/json" onchange="importData(event)">
+</div>
+<div class="notice">
+Backup includes tasks, notes, expenses, quick note and profile details. Keep your backup file private because it may contain personal information.
+</div>
+<hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+<h3 style="font-size:15px">About LifeEase</h3>
+<p class="muted">Version 2.0 · Lavender & Pink Edition</p>
+<button class="btn danger" onclick="clearAll()">Delete all local data</button>
+<div class="notice">
+Google Login and cloud sync are not active yet. They need a Firebase project and secure database rules; this page does not pretend to provide real online authentication.
+</div>
+</div>
+</section>
+
+</main>
+</div>
+<footer>Made with care · LifeEase</footer>
+</div>
+
+<script>
+const KEY='lifeease_v2_data';
+
+let data={
+tasks:[],
+notes:[],
+expenses:[],
+profile:{name:'',bio:'',avatar:''},
+quickNote:''
+};
+
+function load(){
+try{
+const x=JSON.parse(localStorage.getItem(KEY));
+if(x)data={...data,...x,profile:{...data.profile,...(x.profile||{})}};
+}catch(e){}
+}
+
+function save(){
+localStorage.setItem(KEY,JSON.stringify(data));
+render();
+}
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+}
+
+function showPage(p){
+document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));
+document.getElementById('page-'+p).classList.remove('hidden');
+document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+if(p==='profile')fillProfile();
+}
+
+function addTask(){
+let v=document.getElementById('taskInput').value.trim();
+if(!v)return;
+data.tasks.unshift({
+id:Date.now(),
+text:v,
+priority:document.getElementById('taskPriority').value,
+done:false
+});
+document.getElementById('taskInput').value='';
+save();
+}
+
+function toggleTask(id){
+let t=data.tasks.find(x=>x.id===id);
+if(t)t.done=!t.done;
+save();
+}
+
+function deleteTask(id){
+data.tasks=data.tasks.filter(x=>x.id!==id);
+save();
+}
+
+function addNote(){
+let title=document.getElementById('noteTitle').value.trim();
+let body=document.getElementById('noteBody').value.trim();
+if(!title&&!body)return;
+data.notes.unshift({id:Date.now(),title:title||'Untitled note',body});
+document.getElementById('noteTitle').value='';
+document.getElementById('noteBody').value='';
+save();
+}
+
+function editNote(id){
+let n=data.notes.find(x=>x.id===id);
+if(!n)return;
+let t=prompt('Edit note title:',n.title);
+if(t===null)return;
+let b=prompt('Edit note:',n.body);
+if(b===null)return;
+n.title=t;
+n.body=b;
+save();
+}
+
+function deleteNote(id){
+data.notes=data.notes.filter(x=>x.id!==id);
+save();
+}
+
+function addExpense(){
+let name=document.getElementById('expenseName').value.trim();
+let amount=Number(document.getElementById('expenseAmount').value);
+if(!name||!Number.isFinite(amount)||amount<=0)
+return alert('Please enter a name and a valid amount.');
+data.expenses.unshift({id:Date.now(),name,amount});
+document.getElementById('expenseName').value='';
+document.getElementById('expenseAmount').value='';
+save();
+}
+
+function deleteExpense(id){
+data.expenses=data.expenses.filter(x=>x.id!==id);
+save();
+}
+
+function money(n){
+return '₹'+Number(n||0).toLocaleString('en-IN',{maximumFractionDigits:2});
+}
+
+function saveQuickNote(){
+data.quickNote=document.getElementById('quickNote').value;
+save();
+alert('Quick note saved!');
+}
+
+function fillProfile(){
+document.getElementById('profileName').value=data.profile.name||'';
+document.getElementById('profileBio').value=data.profile.bio||'';
+}
+
+function saveProfile(){
+data.profile.name=document.getElementById('profileName').value.trim();
+data.profile.bio=document.getElementById('profileBio').value.trim();
+save();
+alert('Profile saved!');
+}
+
+function changeAvatar(e){
+let f=e.target.files[0];
+if(!f)return;
+if(f.size>2*1024*1024)return alert('Please choose an image under 2 MB.');
+let r=new FileReader();
+r.onload=()=>{
+data.profile.avatar=r.result;
+save();
+};
+r.readAsDataURL(f);
+}
+
+function avatarMarkup(){
+let a=data.profile.avatar;
+return a?'<img src="'+a+'" alt="Profile photo">':
+esc((data.profile.name||'L').charAt(0).toUpperCase());
+}
+
+function render(){
+let done=data.tasks.filter(t=>t.done).length;
+document.getElementById('doneCount').textContent=done;
+document.getElementById('activeCount').textContent=data.tasks.length-done;
+
+let total=data.expenses.reduce((s,e)=>s+e.amount,0);
+document.getElementById('expenseTotal').textContent=money(total);
+document.getElementById('expenseSum').textContent=money(total);
+
+let name=data.profile.name||'welcome back';
+document.getElementById('hello').textContent='Hello, '+name+'! ✨';
+document.getElementById('miniName').textContent=data.profile.name||'My Space';
+document.getElementById('miniAvatar').innerHTML=avatarMarkup();
+document.getElementById('bigAvatar').innerHTML=avatarMarkup();
+document.getElementById('quickNote').value=data.quickNote||'';
+
+document.getElementById('taskList').innerHTML=data.tasks.length?
+data.tasks.map(t=>`
+<div class="item ${t.done?'done':''}">
+<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+<div class="item-main"><div class="item-title">${esc(t.text)}</div></div>
+<span class="tag ${t.priority}">${esc(t.priority)}</span>
+<button class="iconbtn" onclick="deleteTask(${t.id})">✕</button>
+</div>`).join(''):
+'<div class="empty">No tasks yet. Add your first task above 🌷</div>';
+
+document.getElementById('homeTasks').innerHTML=data.tasks.slice(0,4).length?
+data.tasks.slice(0,4).map(t=>`
+<div class="item ${t.done?'done':''}">
+<input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})">
+<div class="item-main"><div class="item-title">${esc(t.text)}</div></div>
+</div>`).join(''):
+'<div class="empty">Your task list is clear ✨</div>';
+
+document.getElementById('noteList').innerHTML=data.notes.length?
+data.notes.map(n=>`
+<div class="item">
+<div class="item-main">
+<div class="item-title">${esc(n.title)}</div>
+<div class="item-meta">${esc(n.body)}</div>
+</div>
+<button class="iconbtn" onclick="editNote(${n.id})">✎</button>
+<button class="iconbtn" onclick="deleteNote(${n.id})">✕</button>
+</div>`).join(''):
+'<div class="empty">Your saved notes will appear here.</div>';
+
+document.getElementById('expenseList').innerHTML=data.expenses.length?
+data.expenses.map(e=>`
+<div class="item">
+<div class="item-main"><div class="item-title">${esc(e.name)}</div></div>
+<strong>${money(e.amount)}</strong>
+<button class="iconbtn" onclick="deleteExpense(${e.id})">✕</button>
+</div>`).join(''):
+'<div class="empty">No expenses added yet.</div>';
+}
+
+function exportData(){
+let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+let url=URL.createObjectURL(blob);
+let a=document.createElement('a');
+a.href=url;
+a.download='lifeease-backup.json';
+a.click();
+URL.revokeObjectURL(url);
+}
+
+function importData(e){
+let f=e.target.files[0];
+if(!f)return;
+let r=new FileReader();
+r.onload=()=>{
+try{
+let x=JSON.parse(r.result);
+if(!x||!Array.isArray(x.tasks)||!Array.isArray(x.notes)||!Array.isArray(x.expenses))throw Error();
+data={...data,...x,profile:{...data.profile,...(x.profile||{})}};
+save();
+alert('Backup restored successfully!');
+}catch(err){
+alert('This backup file is not valid.');
+}
+e.target.value='';
+};
+r.readAsText(f);
+}
+
+function clearAll(){
+if(!confirm('Delete all LifeEase data saved in this browser? This cannot be undone.'))return;
+localStorage.removeItem(KEY);
+data={
+tasks:[],notes:[],expenses:[],
+profile:{name:'',bio:'',avatar:''},
+quickNote:''
+};
+save();
+}
+
+let remaining=25*60;
+let interval=null;
+
+function paintTimer(){
+let m=Math.floor(remaining/60);
+let s=remaining%60;
+document.getElementById('clock').textContent=
+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+
+function setTimer(min){
+pauseTimer();
+remaining=min*60;
+paintTimer();
+document.getElementById('timerToggle').textContent='Start';
+}
+
+function toggleTimer(){
+if(interval){
+pauseTimer();
+document.getElementById('timerToggle').textContent='Resume';
+return;
+}
+document.getElementById('timerToggle').textContent='Pause';
+interval=setInterval(()=>{
+remaining--;
+paintTimer();
+if(remaining<=0){
+pauseTimer();
+document.getElementById('timerToggle').textContent='Start';
+alert('Focus session complete. Great work! ✨');
+}
+},1000);
+}
+
+function pauseTimer(){
+if(interval){
+clearInterval(interval);
+interval=null;
+}
+}
+
+function resetTi
